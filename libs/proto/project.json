@@ -1,0 +1,18 @@
+{
+  "name": "proto",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/proto/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "generate": {
+      "command": "mkdir -p src/generated && npx protoc --plugin=protoc-gen-ts_proto=../../node_modules/.bin/protoc-gen-ts_proto --proto_path=proto --ts_proto_out=src/generated --ts_proto_opt=nestJs=true,stringEnums=true proto/*.proto",
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "cache": true,
+      "inputs": ["{projectRoot}/proto/**/*.proto"],
+      "outputs": ["{projectRoot}/src/generated"]
+    }
+  }
+}
